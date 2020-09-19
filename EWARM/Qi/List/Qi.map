@@ -1,0 +1,617 @@
+###############################################################################
+#
+# IAR ELF Linker V8.32.1.169/W32 for ARM                  30/Sep/2019  14:56:12
+# Copyright 2007-2018 IAR Systems AB.
+#
+#    Output file  =  D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Exe\Qi.out
+#    Map file     =  D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\List\Qi.map
+#    Command line =  
+#        -f C:\Users\schwenst\AppData\Local\Temp\EWA89F.tmp
+#        (D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\hw_config.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\lld_com.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\lld_timer.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\lld_wdog.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\main.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\misc.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\startup_stm32l1xx_md.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32_it.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_adc.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_dac.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_dma.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_exti.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_flash.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_gpio.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_iwdg.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_pwr.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_rcc.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_syscfg.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\stm32l1xx_tim.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\sys_config.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\system_stm32l1xx.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_core.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_desc.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_endp.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_init.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_int.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_istr.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_mem.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_prop.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_pwr.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_regs.o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj\usb_sil.o --redirect
+#        _Printf=_PrintfFull --redirect _Scanf=_ScanfFull --no_out_extension -o
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Exe\Qi.out --map
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\List\Qi.map --config
+#        D:\svn\Produktionsmittel\Qi\Firmware\EWARM\stm32l151xB.icf
+#        --semihosting --entry __iar_program_start --vfe --text_out locale)
+#
+###############################################################################
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+CppFlavor       = *
+__SystemLibrary = DLib
+__dlib_version  = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because no calls to memory allocation
+functions were found in the application outside of system library
+functions, and there are calls to deallocation functions in the
+application.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+"A0":  place at 0x800'0000 { ro section .intvec };
+"P1":  place in [from 0x800'0000 to 0x801'ffff] { ro };
+define block CSTACK with size = 1K, alignment = 8 { };
+define block HEAP with size = 512, alignment = 8 { };
+"P2":  place in [from 0x2000'0000 to 0x2000'3fff] {
+          rw, block CSTACK, block HEAP };
+"P3":  place in [from 0x808'0000 to 0x808'0fff] { section .eeprom };
+initialize by copy { rw };
+
+  Section            Kind         Address    Size  Object
+  -------            ----         -------    ----  ------
+"A0":                                        0xf4
+  .intvec            ro code   0x800'0000    0xf4  startup_stm32l1xx_md.o [1]
+                             - 0x800'00f4    0xf4
+
+"P1":                                      0x26ec
+  .text              ro code   0x800'00f4   0x8a6  usb_core.o [1]
+  .text              ro code   0x800'099a    0x7a  lz77_init_single.o [4]
+  .text              ro code   0x800'0a14   0x230  usb_regs.o [1]
+  .text              ro code   0x800'0c44    0x44  usb_mem.o [1]
+  .text              ro code   0x800'0c88   0x2f0  main.o [1]
+  .text              ro code   0x800'0f78   0x150  hw_config.o [1]
+  .text              ro code   0x800'10c8   0x1f8  lld_com.o [1]
+  .text              ro code   0x800'12c0    0x7c  stm32l1xx_rcc.o [1]
+  .text              ro code   0x800'133c    0x72  stm32l1xx_gpio.o [1]
+  .text              ro code   0x800'13ae    0x3a  zero_init3.o [4]
+  .text              ro code   0x800'13e8     0x6  ABImemclr4.o [4]
+  .text              ro code   0x800'13f0    0x64  stm32l1xx_dac.o [1]
+  .text              ro code   0x800'1454   0x1bc  stm32l1xx_dma.o [1]
+  .text              ro code   0x800'1610    0x86  ABImemcpy.o [4]
+  .text              ro code   0x800'1698    0x78  misc.o [1]
+  .text              ro code   0x800'1710   0x18a  stm32l1xx_adc.o [1]
+  .text              ro code   0x800'189c    0x78  stm32l1xx_exti.o [1]
+  .text              ro code   0x800'1914   0x104  system_stm32l1xx.o [1]
+  .text              ro code   0x800'1a18    0x1c  stm32l1xx_syscfg.o [1]
+  .text              ro code   0x800'1a34    0x20  usb_init.o [1]
+  .text              ro code   0x800'1a54    0x28  strncmp.o [2]
+  .text              ro code   0x800'1a7c    0x74  sys_config.o [1]
+  .text              ro code   0x800'1af0    0x1c  U32ToFlt.o [3]
+  .text              ro code   0x800'1b0c    0xfc  FltDiv.o [3]
+  .text              ro code   0x800'1c08    0x32  ABImemset48.o [4]
+  .text              ro code   0x800'1c3c    0xe2  stm32l1xx_flash.o [1]
+  .text              ro code   0x800'1d20   0x21c  usb_prop.o [1]
+  .text              ro code   0x800'1f3c   0x1b4  usb_pwr.o [1]
+  .text              ro code   0x800'20f0    0x1c  usb_sil.o [1]
+  .text              ro code   0x800'210c   0x1a4  usb_int.o [1]
+  .text              ro code   0x800'22b0   0x140  usb_istr.o [1]
+  .text              ro code   0x800'23f0    0x78  lld_timer.o [1]
+  .rodata            const     0x800'2468    0x44  usb_desc.o [1]
+  .text              ro code   0x800'24ac    0x3c  usb_endp.o [1]
+  .text              ro code   0x800'24e8    0x38  stm32_it.o [1]
+  .rodata            const     0x800'2520    0x34  usb_desc.o [1]
+  .rodata            const     0x800'2554    0x2c  main.o [1]
+  .rodata            const     0x800'2580    0x28  usb_desc.o [1]
+  .text              ro code   0x800'25a8    0x28  data_init.o [4]
+  .iar.init_table    const     0x800'25d0    0x20  - Linker created -
+  .text              ro code   0x800'25f0    0x1e  cmain.o [4]
+  .text              ro code   0x800'260e     0x4  low_level_init.o [2]
+  .text              ro code   0x800'2612     0x4  exit.o [2]
+  .text              ro code   0x800'2618     0xa  cexit.o [4]
+  .text              ro code   0x800'2624    0x14  exit.o [5]
+  .rodata            const     0x800'2638    0x18  usb_desc.o [1]
+  .text              ro code   0x800'2650    0x10  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2660     0xc  cstartup_M.o [4]
+  .text              ro code   0x800'266c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2670     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2674     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2678     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'267c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2680     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2684     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2688     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'268c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2690     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2694     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2698     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'269c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26a0     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26a4     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26a8     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26ac     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26b0     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26b4     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26b8     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26bc     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26c0     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26c4     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26c8     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26cc     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26d0     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26d4     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26d8     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26dc     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26e0     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26e4     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26e8     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26ec     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26f0     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26f4     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26f8     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'26fc     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2700     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2704     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2708     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'270c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2710     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2714     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2718     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'271c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2720     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2724     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2728     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'272c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2730     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2734     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2738     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'273c     0x4  startup_stm32l1xx_md.o [1]
+  .text              ro code   0x800'2740     0x4  startup_stm32l1xx_md.o [1]
+  .rodata            const     0x800'2744     0x0  zero_init3.o [4]
+  .rodata            const     0x800'2744     0x0  lz77_init_single.o [4]
+  Initializer bytes  const     0x800'2744    0x9c  <for P2-1>
+                             - 0x800'27e0  0x26ec
+
+"P3":                                        0x34
+  .eeprom            const     0x808'0000    0x34  sys_config.o [1]
+                             - 0x808'0034    0x34
+
+"P2", part 1 of 3:                          0x200
+  P2-1                        0x2000'0000   0x200  <Init block>
+    .data            inited   0x2000'0000    0x48  lld_com.o [1]
+    .data            inited   0x2000'0048    0x54  main.o [1]
+    .data            inited   0x2000'009c    0x80  main.o [1]
+    .data            inited   0x2000'011c    0x1c  usb_desc.o [1]
+    .data            inited   0x2000'0138    0x1c  usb_istr.o [1]
+    .data            inited   0x2000'0154    0x1c  usb_istr.o [1]
+    .data            inited   0x2000'0170     0x8  usb_prop.o [1]
+    .data            inited   0x2000'0178    0x30  usb_prop.o [1]
+    .data            inited   0x2000'01a8    0x24  usb_prop.o [1]
+    .data            inited   0x2000'01cc     0x8  usb_prop.o [1]
+    .data            inited   0x2000'01d4     0x8  usb_prop.o [1]
+    .data            inited   0x2000'01dc    0x20  usb_prop.o [1]
+    .data            inited   0x2000'01fc     0x2  usb_prop.o [1]
+    .data            inited   0x2000'01fe     0x1  lld_com.o [1]
+    .data            inited   0x2000'01ff     0x1  usb_pwr.o [1]
+                            - 0x2000'0200   0x200
+
+"P2", part 2 of 3:                           0xc8
+  .bss               zero     0x2000'0200    0x40  hw_config.o [1]
+  .bss               zero     0x2000'0240    0x28  usb_init.o [1]
+  .bss               zero     0x2000'0268    0x20  usb_pwr.o [1]
+  .bss               zero     0x2000'0288     0xc  lld_timer.o [1]
+  .bss               zero     0x2000'0294     0xc  usb_istr.o [1]
+  .bss               zero     0x2000'02a0     0x8  hw_config.o [1]
+  .bss               zero     0x2000'02a8     0x8  usb_pwr.o [1]
+  .bss               zero     0x2000'02b0     0x4  sys_config.o [1]
+  .bss               zero     0x2000'02b4     0x4  usb_endp.o [1]
+  .bss               zero     0x2000'02b8     0x4  usb_int.o [1]
+  .bss               zero     0x2000'02bc     0x4  usb_pwr.o [1]
+  .bss               zero     0x2000'02c0     0x2  usb_core.o [1]
+  .bss               zero     0x2000'02c2     0x2  usb_init.o [1]
+  .bss               zero     0x2000'02c4     0x1  usb_core.o [1]
+  .bss               zero     0x2000'02c5     0x1  usb_init.o [1]
+  .bss               zero     0x2000'02c6     0x1  usb_prop.o [1]
+                            - 0x2000'02c7    0xc7
+
+"P2", part 3 of 3:                          0x400
+  CSTACK                      0x2000'02c8   0x400  <Block>
+    CSTACK           uninit   0x2000'02c8   0x400  <Block tail>
+                            - 0x2000'06c8   0x400
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+   0x800'27e0   0x801'ffff  0x1'd820
+   0x808'0034   0x808'0fff     0xfcc
+  0x2000'06c8  0x2000'3fff    0x3938
+
+
+*******************************************************************************
+*** INIT TABLE
+***
+
+          Address      Size
+          -------      ----
+Zero (__iar_zero_init3)
+    1 destination range, total size 0xc7:
+          0x2000'0200   0xc7
+
+Copy/lz77 (__iar_lz77_init_single3)
+    1 source range, total size 0x9c (30% of destination):
+           0x800'2744   0x9c
+    1 destination range, total size 0x200:
+          0x2000'0000  0x200
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module                  ro code  ro data  rw data
+    ------                  -------  -------  -------
+command line/config:
+    -------------------------------------------------
+    Total:
+
+D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj: [1]
+    hw_config.o                 336                72
+    lld_com.o                   504       21       73
+    lld_timer.o                 120                12
+    main.o                      752      109      212
+    misc.o                      120
+    startup_stm32l1xx_md.o      476
+    stm32_it.o                   56
+    stm32l1xx_adc.o             394
+    stm32l1xx_dac.o             100
+    stm32l1xx_dma.o             444
+    stm32l1xx_exti.o            120
+    stm32l1xx_flash.o           226
+    stm32l1xx_gpio.o            114
+    stm32l1xx_rcc.o             124
+    stm32l1xx_syscfg.o           28
+    sys_config.o                116       52        4
+    system_stm32l1xx.o          260
+    usb_core.o                2 214                 3
+    usb_desc.o                           193       28
+    usb_endp.o                   60                 4
+    usb_init.o                   32                43
+    usb_int.o                   420                 4
+    usb_istr.o                  320       17       68
+    usb_mem.o                    68
+    usb_prop.o                  540       43      143
+    usb_pwr.o                   436        1       45
+    usb_regs.o                  560
+    usb_sil.o                    28
+    -------------------------------------------------
+    Total:                    8 968      436      711
+
+dl7M_tlf.a: [2]
+    exit.o                        4
+    low_level_init.o              4
+    strncmp.o                    40
+    -------------------------------------------------
+    Total:                       48
+
+m7M_tl.a: [3]
+    FltDiv.o                    252
+    U32ToFlt.o                   28
+    -------------------------------------------------
+    Total:                      280
+
+rt7M_tl.a: [4]
+    ABImemclr4.o                  6
+    ABImemcpy.o                 134
+    ABImemset48.o                50
+    cexit.o                      10
+    cmain.o                      30
+    cstartup_M.o                 12
+    data_init.o                  40
+    lz77_init_single.o          122
+    zero_init3.o                 58
+    -------------------------------------------------
+    Total:                      462
+
+shb_l.a: [5]
+    exit.o                       20
+    -------------------------------------------------
+    Total:                       20
+
+    Gaps                         14
+    Linker created                        32    1 024
+-----------------------------------------------------
+    Grand Total:              9 792      468    1 735
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address   Size  Type      Object
+-----                       -------   ----  ----      ------
+.iar.init_table$$Base    0x800'25d0          --   Gb  - Linker created -
+.iar.init_table$$Limit   0x800'25f0          --   Gb  - Linker created -
+?main                    0x800'25f1         Code  Gb  cmain.o [4]
+ADC_Cmd                  0x800'1751   0x16  Code  Gb  stm32l1xx_adc.o [1]
+ADC_ConvertedValue      0x2000'005c   0x40  Data  Lc  main.o [1]
+ADC_DMACmd               0x800'1861   0x16  Code  Gb  stm32l1xx_adc.o [1]
+ADC_DMARequestAfterLastTransferCmd
+                         0x800'1877   0x16  Code  Gb  stm32l1xx_adc.o [1]
+ADC_DMA_Config           0x800'0d6d   0xfc  Code  Lc  main.o [1]
+ADC_GetFlagStatus        0x800'188d    0xe  Code  Gb  stm32l1xx_adc.o [1]
+ADC_Init                 0x800'1711   0x40  Code  Gb  stm32l1xx_adc.o [1]
+ADC_RegularChannelConfig
+                         0x800'1771   0xe6  Code  Gb  stm32l1xx_adc.o [1]
+ADC_SoftwareStartConv    0x800'1857    0xa  Code  Gb  stm32l1xx_adc.o [1]
+BusFault_Handler         0x800'24ef    0x2  Code  Gb  stm32_it.o [1]
+ByteSwap                 0x800'0c39    0xc  Code  Gb  usb_regs.o [1]
+CDC_Receive_DATA         0x800'1099   0x12  Code  Gb  hw_config.o [1]
+CDC_Send_DATA            0x800'106d   0x2c  Code  Gb  hw_config.o [1]
+CSTACK$$Base            0x2000'02c8          --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'06c8          --   Gb  - Linker created -
+CTR_LP                   0x800'210d  0x18c  Code  Gb  usb_int.o [1]
+ClearDTOG_RX             0x800'0afd   0x24  Code  Gb  usb_regs.o [1]
+ClearDTOG_TX             0x800'0b21   0x24  Code  Gb  usb_regs.o [1]
+Clear_Status_Out         0x800'0ae1   0x1c  Code  Gb  usb_regs.o [1]
+Config_Descriptor       0x2000'01d4    0x8  Data  Gb  usb_prop.o [1]
+DAC_Cmd                  0x800'1419   0x1c  Code  Gb  stm32l1xx_dac.o [1]
+DAC_Config               0x800'0d1d   0x50  Code  Lc  main.o [1]
+DAC_Init                 0x800'13f1   0x28  Code  Gb  stm32l1xx_dac.o [1]
+DAC_SetChannel2Data      0x800'1435   0x1a  Code  Gb  stm32l1xx_dac.o [1]
+DATA_EEPROM_EraseWord    0x800'1c63   0x18  Code  Gb  stm32l1xx_flash.o [1]
+DATA_EEPROM_FastProgramWord
+                         0x800'1c7b   0x2e  Code  Gb  stm32l1xx_flash.o [1]
+DATA_EEPROM_Lock         0x800'1c55    0xe  Code  Gb  stm32l1xx_flash.o [1]
+DATA_EEPROM_Unlock       0x800'1c3d   0x18  Code  Gb  stm32l1xx_flash.o [1]
+DMA1_Channel1_IRQHandler
+                         0x800'2505   0x1c  Code  Gb  stm32_it.o [1]
+DMA_ClearITPendingBit    0x800'15bf   0x10  Code  Gb  stm32l1xx_dma.o [1]
+DMA_Cmd                  0x800'1577   0x1a  Code  Gb  stm32l1xx_dma.o [1]
+DMA_DeInit               0x800'1455   0xec  Code  Gb  stm32l1xx_dma.o [1]
+DMA_GetITStatus          0x800'15a5   0x1a  Code  Gb  stm32l1xx_dma.o [1]
+DMA_ITConfig             0x800'1591   0x14  Code  Gb  stm32l1xx_dma.o [1]
+DMA_Init                 0x800'1541   0x36  Code  Gb  stm32l1xx_dma.o [1]
+DataStageIn              0x800'049d   0xa8  Code  Lc  usb_core.o [1]
+DataStageOut             0x800'03f9   0xa4  Code  Lc  usb_core.o [1]
+Data_Mul_MaxPacketSize  0x2000'02c4    0x1  Data  Gb  usb_core.o [1]
+Data_Setup0              0x800'0627  0x1c8  Code  Lc  usb_core.o [1]
+DebugMon_Handler         0x800'24f5    0x2  Code  Gb  stm32_it.o [1]
+Device_Descriptor       0x2000'01cc    0x8  Data  Gb  usb_prop.o [1]
+Device_Info             0x2000'0240   0x1c  Data  Gb  usb_init.o [1]
+Device_Property         0x2000'0178   0x30  Data  Gb  usb_prop.o [1]
+Device_Table            0x2000'01fc    0x2  Data  Gb  usb_prop.o [1]
+EP                      0x2000'0268   0x20  Data  Gb  usb_pwr.o [1]
+EP1_IN_Callback          0x800'24ad    0x8  Code  Gb  usb_endp.o [1]
+EP3_OUT_Callback         0x800'24b5   0x22  Code  Gb  usb_endp.o [1]
+EPindex                 0x2000'02c5    0x1  Data  Gb  usb_init.o [1]
+EXTI_ClearITPendingBit   0x800'1907    0x6  Code  Gb  stm32l1xx_exti.o [1]
+EXTI_Init                0x800'189d   0x6a  Code  Gb  stm32l1xx_exti.o [1]
+EXTI_InitStructure      0x2000'02a0    0x8  Data  Gb  hw_config.o [1]
+FLASH_ClearFlag          0x800'1ca9    0x6  Code  Gb  stm32l1xx_flash.o [1]
+FLASH_GetStatus          0x800'1caf   0x24  Code  Gb  stm32l1xx_flash.o [1]
+FLASH_WaitForLastOperation
+                         0x800'1ce5   0x3a  Code  Gb  stm32l1xx_flash.o [1]
+GPIO_Init                0x800'133d   0x72  Code  Gb  stm32l1xx_gpio.o [1]
+GetEPRxAddr              0x800'0b97   0x1a  Code  Gb  usb_regs.o [1]
+GetEPRxCount             0x800'0c09   0x18  Code  Gb  usb_regs.o [1]
+GetEPTxAddr              0x800'0b7d   0x1a  Code  Gb  usb_regs.o [1]
+Get_SerialNum            0x800'1011   0x28  Code  Gb  hw_config.o [1]
+HardFault_Handler        0x800'24eb    0x2  Code  Gb  stm32_it.o [1]
+In0_Process              0x800'0851   0x52  Code  Gb  usb_core.o [1]
+IntToUnicode             0x800'1039   0x34  Code  Lc  hw_config.o [1]
+Leave_LowPowerMode       0x800'0fad   0x18  Code  Gb  hw_config.o [1]
+MemManage_Handler        0x800'24ed    0x2  Code  Gb  stm32_it.o [1]
+NMI_Handler              0x800'24e9    0x2  Code  Gb  stm32_it.o [1]
+NOP_Process              0x800'0999    0x2  Code  Gb  usb_core.o [1]
+NVIC_Init                0x800'16a3   0x5a  Code  Gb  misc.o [1]
+NVIC_PriorityGroupConfig
+                         0x800'1699    0xa  Code  Gb  misc.o [1]
+NoData_Setup0            0x800'0545   0xe2  Code  Lc  usb_core.o [1]
+Out0_Process             0x800'08a3   0x40  Code  Gb  usb_core.o [1]
+PMAToUserBufferCopy      0x800'0c69   0x1a  Code  Gb  usb_mem.o [1]
+PendSV_Handler           0x800'24f7    0x2  Code  Gb  stm32_it.o [1]
+Post0_Process            0x800'08e3   0x34  Code  Gb  usb_core.o [1]
+PowerOn                  0x800'1f3d   0x22  Code  Gb  usb_pwr.o [1]
+RCC_AHBPeriphClockCmd    0x800'12c7   0x16  Code  Gb  stm32l1xx_rcc.o [1]
+RCC_APB1PeriphClockCmd   0x800'12f3   0x16  Code  Gb  stm32l1xx_rcc.o [1]
+RCC_APB2PeriphClockCmd   0x800'12dd   0x16  Code  Gb  stm32l1xx_rcc.o [1]
+RCC_GetFlagStatus        0x800'1309   0x1e  Code  Gb  stm32l1xx_rcc.o [1]
+RCC_HSICmd               0x800'12c1    0x6  Code  Gb  stm32l1xx_rcc.o [1]
+Receive_Buffer          0x2000'0200   0x40  Data  Gb  hw_config.o [1]
+Receive_length          0x2000'02b4    0x4  Data  Gb  usb_endp.o [1]
+Region$$Table$$Base      0x800'25d0          --   Gb  - Linker created -
+Region$$Table$$Limit     0x800'25f0          --   Gb  - Linker created -
+Request                 0x2000'02c6    0x1  Data  Gb  usb_prop.o [1]
+Resume                   0x800'2039   0x9a  Code  Gb  usb_pwr.o [1]
+ResumeS                 0x2000'02a8    0x2  Data  Gb  usb_pwr.o [1]
+Resume_Init              0x800'201f   0x1a  Code  Gb  usb_pwr.o [1]
+SVC_Handler              0x800'24f3    0x2  Code  Gb  stm32_it.o [1]
+SYSCFG_USBPuCmd          0x800'1a19   0x18  Code  Gb  stm32l1xx_syscfg.o [1]
+SaveRState              0x2000'02b8    0x2  Data  Gb  usb_int.o [1]
+SaveTState              0x2000'02ba    0x2  Data  Gb  usb_int.o [1]
+SetBTABLE                0x800'0a15    0xe  Code  Gb  usb_regs.o [1]
+SetDeviceAddress         0x800'0917   0x3a  Code  Gb  usb_core.o [1]
+SetEPRxAddr              0x800'0b61   0x1c  Code  Gb  usb_regs.o [1]
+SetEPRxCount             0x800'0bc9   0x40  Code  Gb  usb_regs.o [1]
+SetEPRxStatus            0x800'0a6f   0x32  Code  Gb  usb_regs.o [1]
+SetEPRxValid             0x800'0ac1   0x20  Code  Gb  usb_regs.o [1]
+SetEPTxAddr              0x800'0b45   0x1c  Code  Gb  usb_regs.o [1]
+SetEPTxCount             0x800'0bb1   0x18  Code  Gb  usb_regs.o [1]
+SetEPTxStatus            0x800'0a3d   0x32  Code  Gb  usb_regs.o [1]
+SetEPTxValid             0x800'0aa1   0x20  Code  Gb  usb_regs.o [1]
+SetEPType                0x800'0a23   0x1a  Code  Gb  usb_regs.o [1]
+SetSysClock              0x800'1953   0xac  Code  Lc  system_stm32l1xx.o [1]
+Set_System               0x800'0f79   0x2a  Code  Gb  hw_config.o [1]
+Set_USBClock             0x800'0fa3    0xa  Code  Gb  hw_config.o [1]
+Setup0_Process           0x800'07ef   0x62  Code  Gb  usb_core.o [1]
+Standard_ClearFeature    0x800'0267   0xd8  Code  Gb  usb_core.o [1]
+Standard_GetConfiguration
+                         0x800'00f5   0x24  Code  Gb  usb_core.o [1]
+Standard_GetDescriptorData
+                         0x800'03dd   0x1c  Code  Gb  usb_core.o [1]
+Standard_GetInterface    0x800'014d   0x24  Code  Gb  usb_core.o [1]
+Standard_GetStatus       0x800'01bd   0xaa  Code  Gb  usb_core.o [1]
+Standard_SetConfiguration
+                         0x800'0119   0x34  Code  Gb  usb_core.o [1]
+Standard_SetDeviceFeature
+                         0x800'03bf   0x1e  Code  Gb  usb_core.o [1]
+Standard_SetEndPointFeature
+                         0x800'033f   0x80  Code  Gb  usb_core.o [1]
+Standard_SetInterface    0x800'0171   0x4c  Code  Gb  usb_core.o [1]
+StatusInfo              0x2000'02c0    0x2  Data  Gb  usb_core.o [1]
+String_Descriptor       0x2000'01dc   0x20  Data  Gb  usb_prop.o [1]
+Suspend                  0x800'1f5f   0xc0  Code  Gb  usb_pwr.o [1]
+SysTick_Handler          0x800'240b   0x38  Code  Gb  lld_timer.o [1]
+SystemInit               0x800'1915   0x3e  Code  Gb  system_stm32l1xx.o [1]
+USB_Cable_Config         0x800'100d    0x4  Code  Gb  hw_config.o [1]
+USB_FS_WKUP_IRQHandler   0x800'24fd    0x8  Code  Gb  stm32_it.o [1]
+USB_Init                 0x800'1a35   0x20  Code  Gb  usb_init.o [1]
+USB_Interrupts_Config    0x800'0fc5   0x48  Code  Gb  hw_config.o [1]
+USB_Istr                 0x800'22b1  0x140  Code  Gb  usb_istr.o [1]
+USB_LP_IRQHandler        0x800'24f9    0x4  Code  Gb  stm32_it.o [1]
+USB_SIL_Init             0x800'20f1   0x14  Code  Gb  usb_sil.o [1]
+UsageFault_Handler       0x800'24f1    0x2  Code  Gb  stm32_it.o [1]
+UserToPMABufferCopy      0x800'0c45   0x24  Code  Gb  usb_mem.o [1]
+User_Standard_Requests  0x2000'01a8   0x24  Data  Gb  usb_prop.o [1]
+Virtual_Com_Port_ConfigDescriptor
+                         0x800'2468   0x44  Data  Gb  usb_desc.o [1]
+Virtual_Com_Port_Data_Setup
+                         0x800'1e3d   0x56  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_DeviceDescriptor
+                         0x800'2638   0x14  Data  Gb  usb_desc.o [1]
+Virtual_Com_Port_GetConfigDescriptor
+                         0x800'1eb9    0x6  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_GetDeviceDescriptor
+                         0x800'1eb3    0x6  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_GetLineCoding
+                         0x800'1eed   0x14  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_GetStringDescriptor
+                         0x800'1ebf   0x18  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_Get_Interface_Setting
+                         0x800'1ed7   0x14  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_NoData_Setup
+                         0x800'1e93   0x20  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_Reset   0x800'1d3f   0xd6  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_SetConfiguration
+                         0x800'1e15   0x10  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_SetDeviceAddress
+                         0x800'1e25    0x8  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_SetLineCoding
+                         0x800'1f01   0x14  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_Status_In
+                         0x800'1e2d    0xe  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_Status_Out
+                         0x800'1e3b    0x2  Code  Gb  usb_prop.o [1]
+Virtual_Com_Port_StringLangID
+                         0x800'264c    0x4  Data  Gb  usb_desc.o [1]
+Virtual_Com_Port_StringProduct
+                         0x800'2520   0x34  Data  Gb  usb_desc.o [1]
+Virtual_Com_Port_StringSerial
+                        0x2000'011c   0x1c  Data  Gb  usb_desc.o [1]
+Virtual_Com_Port_StringVendor
+                         0x800'2580   0x28  Data  Gb  usb_desc.o [1]
+Virtual_Com_Port_init    0x800'1d21   0x1e  Code  Gb  usb_prop.o [1]
+__aeabi_fdiv             0x800'1b0d         Code  Gb  FltDiv.o [3]
+__aeabi_memclr4          0x800'13e9         Code  Gb  ABImemclr4.o [4]
+__aeabi_memcpy4          0x800'1611         Code  Gb  ABImemcpy.o [4]
+__aeabi_memcpy8          0x800'1611         Code  Gb  ABImemcpy.o [4]
+__aeabi_ui2f             0x800'1af1         Code  Gb  U32ToFlt.o [3]
+__cmain                  0x800'25f1         Code  Gb  cmain.o [4]
+__exit                   0x800'2625   0x14  Code  Gb  exit.o [5]
+__iar_Memset4_word       0x800'1c09         Code  Gb  ABImemset48.o [4]
+__iar_Memset8_word       0x800'1c09         Code  Gb  ABImemset48.o [4]
+__iar_data_init3         0x800'25a9   0x28  Code  Gb  data_init.o [4]
+__iar_lz77_init_single3
+                         0x800'099b   0x7a  Code  Gb  lz77_init_single.o [4]
+__iar_program_start      0x800'2661         Code  Gb  cstartup_M.o [4]
+__iar_zero_init3         0x800'13af   0x3a  Code  Gb  zero_init3.o [4]
+__low_level_init         0x800'260f    0x4  Code  Gb  low_level_init.o [2]
+__vector_table           0x800'0000         Data  Gb  startup_stm32l1xx_md.o [1]
+_call_main               0x800'25fd         Code  Gb  cmain.o [4]
+_exit                    0x800'2619         Code  Gb  cexit.o [4]
+_main                    0x800'260b         Code  Gb  cmain.o [4]
+adc_sum                  0x800'0e69   0xae  Code  Gb  main.o [1]
+adc_sum::avg_buffer     0x2000'004c    0x2  Data  Lc  main.o [1]
+adc_sum::avg_pos        0x2000'004a    0x2  Data  Lc  main.o [1]
+avg                     0x2000'009c   0x80  Data  Lc  main.o [1]
+avg_send                0x2000'0048    0x1  Data  Lc  main.o [1]
+bDeviceState            0x2000'02bc    0x4  Data  Gb  usb_pwr.o [1]
+bIntPackSOF             0x2000'0294    0x1  Data  Gb  usb_istr.o [1]
+com_async_response       0x800'11f5   0x4e  Code  Gb  lld_com.o [1]
+com_init_f               0x800'10c9   0x12  Code  Gb  lld_com.o [1]
+com_recv_f               0x800'1101   0xf2  Code  Gb  lld_com.o [1]
+com_send_f               0x800'10db   0x24  Code  Gb  lld_com.o [1]
+config_offset_calibration
+                         0x800'0ccd   0x50  Code  Gb  main.o [1]
+count_timer_f            0x800'23f1   0x1a  Code  Lc  lld_timer.o [1]
+eeprom_write_f           0x800'1a7d   0x74  Code  Gb  sys_config.o [1]
+esof_counter            0x2000'0298    0x4  Data  Gb  usb_istr.o [1]
+exit                     0x800'2613    0x4  Code  Gb  exit.o [2]
+fSuspendEnabled         0x2000'01ff    0x1  Data  Gb  usb_pwr.o [1]
+linecoding              0x2000'0170    0x8  Data  Gb  usb_prop.o [1]
+main                     0x800'0c89   0x42  Code  Gb  main.o [1]
+mod_started_b           0x2000'0288    0x1  Data  Lc  lld_timer.o [1]
+mod_timer_data_a        0x2000'028c    0x8  Data  Lc  lld_timer.o [1]
+offset_calibration_cnt  0x2000'0050    0x4  Data  Gb  main.o [1]
+offset_calibration_finished
+                        0x2000'0049    0x1  Data  Gb  main.o [1]
+offset_calibration_reload
+                        0x2000'0054    0x4  Data  Gb  main.o [1]
+offset_calibration_value
+                        0x2000'0058    0x4  Data  Gb  main.o [1]
+pEpInt_IN               0x2000'0138   0x1c  Data  Gb  usb_istr.o [1]
+pEpInt_OUT              0x2000'0154   0x1c  Data  Gb  usb_istr.o [1]
+pInformation            0x2000'025c    0x4  Data  Gb  usb_init.o [1]
+pProperty               0x2000'0260    0x4  Data  Gb  usb_init.o [1]
+pUser_Standard_Requests
+                        0x2000'0264    0x4  Data  Gb  usb_init.o [1]
+packet_receive_b        0x2000'01fe    0x1  Data  Gb  lld_com.o [1]
+packet_sent_b           0x2000'0000    0x1  Data  Gb  lld_com.o [1]
+remotewakeupon          0x2000'02ac    0x4  Data  Gb  usb_pwr.o [1]
+sc_adc_zero_offset      0x2000'02b0    0x4  Data  Gb  sys_config.o [1]
+strncmp                  0x800'1a55   0x28  Code  Gb  strncmp.o [2]
+sys_config               0x808'0000   0x34  Data  Gb  sys_config.o [1]
+timer_stop_f             0x800'2443   0x20  Code  Gb  lld_timer.o [1]
+tx_interrupt_i::pos     0x2000'0004    0x4  Data  Lc  lld_com.o [1]
+tx_interrupt_i::usb_send_buffer
+                        0x2000'0008   0x40  Data  Lc  lld_com.o [1]
+wCNTR                   0x2000'029c    0x4  Data  Gb  usb_istr.o [1]
+wInterrupt_Mask         0x2000'02c2    0x2  Data  Gb  usb_init.o [1]
+wIstr                   0x2000'0296    0x2  Data  Gb  usb_istr.o [1]
+
+
+[1] = D:\svn\Produktionsmittel\Qi\Firmware\EWARM\Qi\Obj
+[2] = dl7M_tlf.a
+[3] = m7M_tl.a
+[4] = rt7M_tl.a
+[5] = shb_l.a
+
+  9 792 bytes of readonly  code memory
+    468 bytes of readonly  data memory
+  1 735 bytes of readwrite data memory
+
+Errors: none
+Warnings: none
